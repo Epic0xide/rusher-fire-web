@@ -1,160 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rusher Fire — Fire Extinguisher Services</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rusher Fire Services</title>
+
 <style>
-  /* ================= GENERAL ================= */
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
-  body{background:#0c0f17;color:#fff;overflow-x:hidden;}
-  section{padding:120px 7%;}
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: white;
+        scroll-behavior: smooth;
+    }
 
-/* ================= NAVBAR ================= */
-nav{position:fixed;top:0;left:0;width:100%;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;z-index:1000;background:rgba(0,0,0,0.55);backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,0.08);} 
-nav .logo{font-size:1.8rem;font-weight:800;color:#ff3131;letter-spacing:1px;}
-nav ul{list-style:none;display:flex;gap:35px;}
-nav ul li a{color:#fff;font-weight:500;transition:.3s;}
-nav ul li a:hover{color:#ff3131;}
+    header {
+        background: rgba(0, 0, 60, 0.7);
+        padding: 20px;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+    }
 
-/* ================= HERO ================= */
-.hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:url('https://images.unsplash.com/photo-1581092795360-8b1d15f41809?auto=format&fit=crop&w=1400&q=80')center/cover no-repeat;position:relative;}
-.hero::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.65);} 
-.hero-content{position:relative;z-index:2;max-width:800px;animation:fadeUp 1.2s ease forwards;}
-.hero h1{font-size:3.7rem;font-weight:900;margin-bottom:18px;line-height:1.15;}
-.hero p{font-size:1.25rem;opacity:.9;margin-bottom:30px;}
-@keyframes fadeUp{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);}}
+    header a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-weight: bold;
+    }
 
-.btn{padding:14px 34px;background:linear-gradient(135deg,#ff1f1f,#0066ff);border-radius:50px;color:#fff;font-weight:600;display:inline-block;transition:.35s;}
-.btn:hover{transform:translateY(-6px)scale(1.07);filter:brightness(1.2);} 
+    .hero {
+        height: 90vh;
+        background: url('https://raw.githubusercontent.com/Epic0xide/rusher-fire-web/refs/heads/main/IMG-20251202-WA0006.jpg') center/cover no-repeat;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-shadow: 2px 2px 8px black;
+        font-size: 40px;
+        font-weight: bold;
+        padding-top: 60px;
+        animation: fadeIn 2s ease-in-out;
+    }
 
-/* ================= SERVICES ================= */
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:35px;}
-.service-box{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:40px;border-radius:18px;transition:.35s;backdrop-filter:blur(10px);}
-.service-box:hover{transform:translateY(-12px);box-shadow:0 0 40px rgba(255,40,40,0.25);} 
-.service-box img{width:100%;border-radius:12px;margin-bottom:20px;}
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
 
-/* ================= ABOUT ================= */
-.about-container{display:flex;flex-wrap:wrap;align-items:center;gap:50px;}
-.about-container img{width:480px;border-radius:18px;box-shadow:0 0 25px rgba(0,0,0,0.5);} 
-.about-text{flex:1;font-size:1.15rem;line-height:1.8;}
+    section {
+        padding: 60px 20px;
+        text-align: center;
+    }
 
-/* ================= SHOWCASE / VIDEO ================= */
-.showcase-video{display:flex;justify-content:center;}
-.showcase-video video{width:100%;max-width:900px;border-radius:20px;box-shadow:0 0 40px rgba(0,0,0,0.4);} 
+    .about-img {
+        width: 90%;
+        max-width: 400px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
 
-/* ================= CONTACT ================= */
-.contact-box{max-width:700px;margin:auto;background:rgba(255,255,255,0.05);padding:40px;border-radius:18px;border:1px solid rgba(255,255,255,0.1);} 
-.contact-box input,.contact-box textarea{width:100%;padding:16px;margin:15px 0;background:rgba(255,255,255,0.15);border:none;border-radius:12px;color:#fff;} 
+    .services img {
+        width: 90%;
+        max-width: 350px;
+        border-radius: 15px;
+        margin: 15px 0;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        transition: transform 0.3s;
+    }
 
-/* ================= FOOTER ================= */
-footer{text-align:center;padding:45px;background:#080a0f;border-top:1px solid rgba(255,255,255,0.1);} 
+    .services img:hover {
+        transform: scale(1.05);
+    }
+
+    footer {
+        background: #001f3f;
+        color: white;
+        padding: 20px;
+    }
+
+    input, textarea {
+        width: 90%;
+        max-width: 400px;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border: 1px solid #444;
+    }
+
+    button {
+        background: red;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+    }
 </style>
 </head>
+
 <body>
 
-<nav>
-  <div class="logo">Rusher Fire</div>
-  <ul>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#portfolio">Portfolio</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-content">
-    <h1>Premium Fire Protection.<br> Professional Safety Services.</h1>
-    <p>Rusher Fire — Serving all of Zimbabwe with certified fire extinguisher maintenance and safety solutions.</p>
-    <a href="#services" class="btn">Explore Services</a>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <h2 class="title" style="text-align:center;margin-bottom:50px;font-size:2.6rem;font-weight:700;">Our Services</h2>
-  <div class="services">
-
-    <div class="service-box">
-      <img src="https://images.unsplash.com/photo-1592853625601-162d358dff40?auto=format&fit=crop&w=900&q=80" alt="Fire Extinguisher">
-      <h3>Fire Extinguisher Servicing</h3>
-      <p>Refilling, pressure testing, certification & annual maintenance.</p>
+<header>
+    <div style="font-size:22px; font-weight:bold;">Rusher Fire</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
     </div>
+</header>
 
-    <div class="service-box">
-      <img src="https://images.unsplash.com/photo-1603354350317-6f7aaa5911c4?auto=format&fit=crop&w=900&q=80" alt="Training">
-      <h3>Fire Safety Training</h3>
-      <p>Professional training for institutions, industries & offices.</p>
-    </div>
+<div class="hero" id="home">
+    Fire Protection You Can Trust
+</div>
 
-    <div class="service-box">
-      <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=900&q=80" alt="Inspection">
-      <h3>Safety Audits & Inspections</h3>
-      <p>Complete hazard analysis, compliance inspection & certification.</p>
-    </div>
-
-    <div class="service-box">
-      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" alt="Installation">
-      <h3>Fire Equipment Installations</h3>
-      <p>Extinguishers, signage, alarms, hoses & suppression systems.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- ABOUT -->
 <section id="about">
-  <h2 class="title" style="text-align:center;margin-bottom:50px;font-size:2.6rem;font-weight:700;">About Rusher Fire</h2>
-
-  <div class="about-container">
-    <img src="https://images.unsplash.com/photo-1579033461380-adb47c3eb938?auto=format&fit=crop&w=1000&q=80" alt="Team">
-    <div class="about-text">
-      We provide certified, professional fire protection services across Zimbabwe.  
-      Our team delivers installations, maintenance, inspections, and emergency readiness services that comply with international fire safety standards.  
-      <br><br>
-      <strong>Director:</strong> Danford <br>
-      <strong>Head Office:</strong> Harare, Zimbabwe — Services anywhere & everywhere
-    </div>
-  </div>
-</section>
-
-<!-- PORTFOLIO / VIDEO SHOWCASE -->
-<section id="portfolio">
-  <h2 class="title" style="text-align:center;margin-bottom:50px;font-size:2.6rem;font-weight:700;">Showcase</h2>
-
-  <div class="showcase-video">
-    <video controls poster="https://images.unsplash.com/photo-1529088746738-278d1f13ff40?auto=format&fit=crop&w=900&q=80">
-      <source src="https://cdn.coverr.co/videos/coverr-firefighters-in-action-4092/1080p.mp4" type="video/mp4" />
-    </video>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <h2 class="title" style="text-align:center;margin-bottom:50px;font-size:2.6rem;font-weight:700;">Contact Us</h2>
-
-  <div class="contact-box">
-    <p style="text-align:center;margin-bottom:20px;">
-      <strong>Phone:</strong> 0772923192 <br>
-      <strong>Email:</strong> <a href="mailto:denfordjena@gmail.com" style="color:#ff3131;">denfordjena@gmail.com</a>
+    <h2>About Rusher Fire</h2>
+    <p>
+        Rusher Fire is a professional fire extinguisher services & maintenance company based in Harare, Zimbabwe.  
+        We offer full fire protection services *anywhere and everywhere* nationwide.
+        <br><br>
+        Director: <strong>Danford</strong>
     </p>
 
-    <form action="mailto:denfordjena@gmail.com" method="POST" enctype="text/plain">
-      <input type="text" name="Name" placeholder="Full Name" required />
-      <input type="email" name="Email" placeholder="Email Address" required />
-      <textarea name="Message" rows="6" placeholder="Your Message" required></textarea>
-      <button class="btn" type="submit" style="width:100%;margin-top:10px;">Send Message</button>
-    </form>
-  </div>
+    <img src="https://raw.githubusercontent.com/Epic0xide/rusher-fire-web/refs/heads/main/IMG-20251202-WA0001.jpg" class="about-img">
 </section>
 
-<!-- FOOTER -->
+<section id="services" class="services">
+    <h2>Our Services</h2>
+
+    <img src="https://raw.githubusercontent.com/Epic0xide/rusher-fire-web/refs/heads/main/IMG-20251202-WA0003.jpg">
+    <p>Fire Extinguisher Refilling</p>
+
+    <img src="https://raw.githubusercontent.com/Epic0xide/rusher-fire-web/refs/heads/main/IMG-20251202-WA0004(1).jpg">
+    <p>Fire Equipment Maintenance</p>
+
+    <img src="https://raw.githubusercontent.com/Epic0xide/rusher-fire-web/refs/heads/main/IMG-20251202-WA0001.jpg">
+    <p>Site Inspection & Fire Safety Training</p>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <p><strong>Phone:</strong> 0772923192</p>
+    <p><strong>Email:</strong> rushertradingdj@gmail.com</p>
+
+    <form action="https://formsubmit.co/rushertradingdj@gmail.com" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        
+        <input type="hidden" name="_captcha" value="false">
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
 <footer>
-  © 2025 Rusher Fire — All Rights Reserved.
+    © 2025 Rusher Fire Services — Harare, Zimbabwe  
 </footer>
 
 </body>
-                                       </html>
+      </html>
